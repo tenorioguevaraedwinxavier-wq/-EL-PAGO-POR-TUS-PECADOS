@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Devocional: El pago por tus pecados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a0a08;
+            color: #f5e6de;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: #2b1310;
+            padding: 2.8rem 2.5rem;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9), 0 0 0 1px #b33a2a55;
+            border-right: 6px solid #b22222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -15%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(178, 34, 34, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .container::after {
+            content: '✦';
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 4rem;
+            color: #8b2a1a;
+            opacity: 0.15;
+            pointer-events: none;
+            font-weight: 300;
+        }
+
+        /* 🔴 Título principal */
+        .blood-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 3.4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #e03a2a;
+            text-shadow: 0 0 30px #b22222aa, 0 6px 12px #00000099;
+            line-height: 1.1;
+            margin-bottom: 0.2rem;
+            word-break: break-word;
+        }
+
+        .blood-heading span {
+            background: linear-gradient(135deg, #e03a2a, #a51d1d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px #b22222aa;
+        }
+
+        .subhead {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #dba58a;
+            border-left: 5px solid #b22222;
+            padding-left: 1.2rem;
+            margin-top: 0.2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .subhead small {
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: #b27a6a;
+            margin-left: 0.6rem;
+        }
+
+        .badge-cross {
+            display: inline-block;
+            background: #3d1711;
+            padding: 0.3rem 1.4rem;
+            border-radius: 40px;
+            color: #e03a2a;
+            font-weight: 700;
+            border: 1px solid #b22222;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .divider-blood {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #b22222, #5f1e1a, #b22222);
+            margin: 2rem 0;
+            opacity: 0.6;
+        }
+
+        .verse-red {
+            background: #1f0f0c;
+            border-radius: 16px;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0;
+            border-left: 8px solid #b22222;
+            font-style: italic;
+            color: #f0d3c4;
+            font-size: 1.2rem;
+            box-shadow: inset 0 0 30px #00000066;
+        }
+
+        .verse-red strong {
+            color: #e03a2a;
+            font-weight: 700;
+        }
+
+        .verse-red small {
+            display: block;
+            margin-top: 0.5rem;
+            text-align: right;
+            font-style: normal;
+            color: #b27a6a;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            color: #e6b69b;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #6b2a1f;
+            padding-bottom: 0.4rem;
+            letter-spacing: 1.5px;
+        }
+
+        .highlight-red {
+            color: #e03a2a;
+            font-weight: 700;
+        }
+
+        .highlight-gold {
+            color: #d4a373;
+            font-weight: 700;
+        }
+
+        .highlight-blood {
+            color: #b22222;
+            font-weight: 800;
+        }
+
+        .list-sins-red {
+            background: #1f0f0c;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0;
+            list-style: none;
+            border: 1px solid #6b2a1f55;
+        }
+
+        .list-sins-red li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #4f251c;
+            font-weight: 400;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+
+        .list-sins-red li::before {
+            content: "✦";
+            color: #b22222;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .list-sins-red li:last-child {
+            border-bottom: none;
+        }
+
+        .callout-red {
+            background: #140a08;
+            padding: 1.8rem 2rem;
+            border-radius: 24px;
+            margin: 2rem 0;
+            border: 1px solid #b2222280;
+            box-shadow: 0 8px 0 #3d1711;
+        }
+
+        .callout-red p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #f0d3c4;
+        }
+
+        .callout-red .big-word {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            color: #e03a2a;
+            text-shadow: 0 0 30px #b22222aa;
+            letter-spacing: 3px;
+        }
+
+        .signature-red {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #6b2a1f;
+            text-align: right;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: #dba58a;
+        }
+
+        .signature-red strong {
+            font-weight: 700;
+            color: #e03a2a;
+            font-size: 1.1rem;
+        }
+
+        .signature-red .role {
+            display: block;
+            font-weight: 300;
+            font-size: 0.85rem;
+            color: #a87a6a;
+            margin-top: 0.2rem;
+        }
+
+        .reflection-box {
+            background: #1f0f0c;
+            padding: 1.8rem 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border-left: 6px solid #b22222;
+        }
+
+        .reflection-box h4 {
+            font-family: 'Oswald', sans-serif;
+            color: #e6b69b;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .reflection-box ul {
+            list-style: none;
+            padding-left: 0.5rem;
+        }
+
+        .reflection-box ul li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed #3d1f18;
+            font-weight: 300;
+        }
+
+        .reflection-box ul li::before {
+            content: "❤️ ";
+            font-size: 0.9rem;
+        }
+
+        .reflection-box ul li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .container { padding: 1.5rem 1rem; }
+            .blood-heading { font-size: 2.2rem; }
+            .subhead { font-size: 1rem; }
+            .verse-red { font-size: 1rem; padding: 1rem; }
+            .callout-red p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ❤️ Título principal -->
+        <div class="badge-cross">❤️ devocional · sangre y gracia</div>
+        <h1 class="blood-heading">
+            <span>EL PAGO POR TUS PECADOS</span>
+        </h1>
+        <div class="subhead">
+            Del impuesto del templo al sacrificio perfecto de Cristo <small>· Éxodo 30:11-16; Mateo 17:24-27; Hebreos 10:1-18</small>
+        </div>
+
+        <!-- Versículo clave -->
+        <div class="verse-red">
+            "Y tomarás de los hijos de Israel el dinero de las expiaciones, y lo darás para el servicio del tabernáculo de reunión; y será por memorial a los hijos de Israel delante de Jehová, para hacer expiación por vuestras personas."
+            <small>— Éxodo 30:16</small>
+        </div>
+
+        <!-- Introducción -->
+        <p style="font-size: 1.15rem; font-weight: 300; margin-top: 1.2rem;">
+            Desde el principio, Dios enseñó a Israel que el pecado nunca es gratuito. Toda transgresión contra un Dios santo exige justicia. Bajo el Antiguo Pacto, el Señor estableció el impuesto del templo, conocido como el dinero del rescate, para recordar constantemente que la vida del hombre le pertenece a Dios y que el pecado requiere expiación.
+        </p>
+
+        <p style="margin-top: 1rem;">
+            Sin embargo, este pago anual no tenía poder para quitar el pecado; era una sombra profética que anunciaba un rescate mucho mayor. Cada medio siclo apuntaba hacia la cruz, donde Jesucristo pagaría el precio definitivo por todos los que creen en Él.
+        </p>
+
+        <div class="divider-blood"></div>
+
+        <!-- Contexto histórico -->
+        <h3>📜 contexto histórico</h3>
+        <p>
+            En Éxodo 30:11-16, Dios ordenó que cada varón israelita mayor de veinte años entregara medio siclo de plata cuando fuera censado.
+        </p>
+        <p style="margin-top: 0.8rem;">Este dinero tenía tres propósitos:</p>
+        <ul style="margin: 0.8rem 0 1.2rem 1.5rem; list-style: none;">
+            <li style="margin-bottom: 0.3rem;">✦ Servía para el mantenimiento del tabernáculo.</li>
+            <li style="margin-bottom: 0.3rem;">✦ Recordaba que toda vida pertenece al Señor.</li>
+            <li style="margin-bottom: 0.3rem;">✦ Simbolizaba el rescate del pecador delante de Dios.</li>
+        </ul>
+        <p>
+            Llama la atención que ricos y pobres entregaban exactamente la misma cantidad.
+        </p>
+        <div class="verse-red" style="border-left-color: #8b2a1a; font-style: normal;">
+            <em>"El rico no aumentará, ni el pobre disminuirá del medio siclo..."</em> (Éxodo 30:15).
+            <p style="margin-top: 0.6rem; font-style: normal; font-weight: 300;">Esto enseñaba que delante de Dios todos son igualmente pecadores y todos necesitan el mismo rescate.</p>
+        </div>
+
+        <!-- Contexto teológico -->
+        <h3>⚖️ contexto teológico</h3>
+        <p>
+            La Ley nunca fue el medio definitivo para salvar al hombre. <br>
+            Pablo afirma:
+        </p>
+        <div class="verse-red" style="border-left-color: #8b2a1a; font-style: normal;">
+            <em>"Porque por medio de la ley es el conocimiento del pecado."</em> (Romanos 3:20)
+        </div>
+        <p>
+            La Ley revela la culpa, pero no puede eliminarla. <br>
+            El impuesto del templo tampoco podía limpiar la conciencia. Era simplemente un recordatorio anual de que el pecado seguía presente.
+        </p>
+        <div class="verse-red" style="border-left-color: #8b2a1a; font-style: normal;">
+            <em>"Porque la ley, teniendo la sombra de los bienes venideros... nunca puede... hacer perfectos a los que se acercan."</em> (Hebreos 10:1)
+        </div>
+        <p style="margin-top: 1rem;">Todo el sistema levítico señalaba hacia Cristo.</p>
+
+        <div class="divider-blood"></div>
+
+        <!-- 1. El impuesto del templo -->
+        <h3>💰 1. El impuesto del templo anunciaba que el pecado tiene un precio</h3>
+        <p>La primera enseñanza del impuesto era sencilla: <span class="highlight-red">el pecado cuesta.</span></p>
+        <p style="margin-top: 0.6rem;">Desde Génesis, Dios había declarado: <em>"El día que de él comieres, ciertamente morirás."</em></p>
+        <p>La muerte es el salario del pecado (Romanos 6:23).</p>
+        <p style="margin-top: 0.6rem;">Cada medio siclo proclamaba que el hombre no puede acercarse a Dios ignorando su culpa. No era un impuesto político. Era un precio simbólico de rescate.</p>
+        <p><span class="highlight-red">La palabra hebrea <strong>kōfer</strong> significa literalmente precio de rescate.</span></p>
+        <p>Todo israelita entendía que su vida necesitaba ser redimida.</p>
+
+        <div class="callout-red">
+            <p><span class="big-word">Aplicación</span><br>
+            Vivimos en una cultura que minimiza el pecado. <br>
+            La Biblia hace exactamente lo contrario. <br>
+            Nos recuerda que nuestra rebelión tiene consecuencias eternas.</p>
+        </div>
+
+        <!-- 2. mismo precio -->
+        <h3>⚖️ 2. El mismo precio para todos revela la igualdad delante del juicio de Dios</h3>
+        <p>El rico no pagaba más. El pobre no pagaba menos. ¿Por qué?</p>
+        <p style="font-weight: 600; color: #e6b69b;">Porque delante de Dios nadie vale más que otro. Todos son igualmente culpables.</p>
+        <div class="verse-red" style="border-left-color: #8b2a1a; font-style: normal;">
+            <em>"Por cuanto todos pecaron..."</em> (Romanos 3:23)
+        </div>
+        <p>La riqueza, la religión, las buenas obras o la moralidad no disminuyen la deuda espiritual. Todos necesitan exactamente el mismo Salvador. <span class="highlight-red">La cruz destruye cualquier orgullo humano.</span></p>
+
+        <!-- 3. Jesús superior -->
+        <h3>✝️ 3. Jesús mostró que Él era superior al templo</h3>
+        <p>En Mateo 17:24-27, los cobradores preguntaron a Pedro: <em>"¿Vuestro Maestro no paga las dos dracmas?"</em></p>
+        <p>Jesús respondió: <span class="highlight-red">"Los hijos están exentos."</span></p>
+        <p>¿Por qué dijo esto? Porque el impuesto pertenecía a la casa del Padre. Y Jesús es el Hijo eterno. Él no estaba obligado a pagar.</p>
+        <p>Sin embargo, decidió hacerlo para no poner tropiezo.</p>
+        <p style="margin-top: 0.8rem;">Luego ocurrió uno de los milagros más significativos:</p>
+        <div class="callout-red" style="border-left: 6px solid #b22222;">
+            <p style="font-size: 1.3rem; font-weight: 600; color: #e6b69b;">Pedro encontró una moneda en la boca de un pez.</p>
+            <p>Con una sola moneda se pagó el impuesto de ambos.</p>
+            <p style="margin-top: 0.8rem; font-weight: 500; color: #dba58a;">Este milagro revela una profunda verdad:</p>
+            <p><span class="highlight-red">Jesús pagó una deuda que realmente no le pertenecía.</span></p>
+            <p>Así hizo también en la cruz. Él no tenía pecado. Sin embargo, pagó por el nuestro.</p>
+        </div>
+
+        <!-- 4. Cristo el verdadero rescate -->
+        <h3>🩸 4. Cristo es el verdadero rescate anunciado por el impuesto del templo</h3>
+        <p>El medio siclo era solo una figura. <span class="highlight-red">Jesús es la realidad.</span></p>
+        <div class="verse-red" style="border-left-color: #8b2a1a; font-style: normal;">
+            <em>"Fuisteis rescatados... no con cosas corruptibles, como oro o plata, sino con la sangre preciosa de Cristo."</em> (1 Pedro 1:18-19)
+        </div>
+        <ul style="margin: 1rem 0 1.2rem 0; list-style: none; padding-left: 0.5rem;">
+            <li style="margin-bottom: 0.3rem;">✦ El impuesto utilizaba plata. <span class="highlight-red">Cristo entregó Su sangre.</span></li>
+            <li style="margin-bottom: 0.3rem;">✦ El impuesto debía repetirse continuamente. <span class="highlight-red">Cristo murió una sola vez.</span></li>
+            <li style="margin-bottom: 0.3rem;">✦ El impuesto mantenía el servicio del templo. <span class="highlight-red">Cristo abrió el acceso permanente al verdadero Lugar Santísimo.</span></li>
+        </ul>
+        <p style="font-weight: 600; color: #e6b69b; font-size: 1.1rem;">Todo converge en la cruz.</p>
+
+        <!-- 5. Justicia y gracia -->
+        <h3>⚖️❤️ 5. En la cruz la justicia y la gracia se encontraron</h3>
+        <p>Dios no ignoró nuestro pecado. Lo juzgó completamente. Pero el juicio cayó sobre Cristo.</p>
+        <p>Isaías había anunciado: <em>"Jehová cargó en él el pecado de todos nosotros."</em></p>
+        <p>La justicia quedó satisfecha. La ira fue absorbida. La deuda fue cancelada.</p>
+        <div class="callout-red" style="border-left: 6px solid #b22222;">
+            <p style="font-size: 2rem; font-weight: 700; color: #e03a2a; font-family: 'Cormorant Garamond', serif;">"Consumado es."</p>
+            <p>No significa simplemente que murió. <br> Significa: <span class="highlight-red">"La deuda fue completamente pagada."</span></p>
+            <p style="margin-top: 0.8rem; font-weight: 300;">No queda nada por añadir.</p>
+        </div>
+
+        <!-- 6. Vivir agradecidos -->
+        <h3>🕊️ 6. Hoy no pagamos un impuesto; vivimos agradecidos por un rescate consumado</h3>
+        <p>El creyente no intenta comprar el favor de Dios. Ya fue comprado por Cristo.</p>
+        <p>No sirve para ganar salvación. Sirve porque fue salvado.</p>
+        <p>Las buenas obras no producen la salvación. Son el fruto de una vida transformada.</p>
+        <p><span class="highlight-red">La gracia elimina toda jactancia.</span> Toda la gloria pertenece al Redentor.</p>
+
+        <div class="divider-blood"></div>
+
+        <!-- Reflexión -->
+        <div class="reflection-box">
+            <h4>🕯️ Reflexión</h4>
+            <p>Cada medio siclo entregado en el Antiguo Testamento anunciaba silenciosamente la venida del Cordero de Dios. Lo que la plata solo podía simbolizar, Cristo lo cumplió perfectamente con Su sangre. La Ley mostró que el pecado tiene un costo; el Evangelio revela que ese costo fue pagado por Jesús en la cruz.</p>
+            <p style="margin-top: 1rem; font-weight: 600; color: #e6b69b;">No puedes cancelar tu deuda con buenas obras, religiosidad o esfuerzos personales.</p>
+            <p>El precio ya fue pagado por Aquel que nunca tuvo pecado. Hoy, Dios no te llama a comprar Su favor, sino a recibir por fe el rescate consumado por Su Hijo y a vivir en obediencia agradecida.</p>
+        </div>
+
+        <!-- Preguntas -->
+        <h3 style="font-size: 1.4rem;">❓ Preguntas para reflexionar</h3>
+        <ul style="list-style: none; padding-left: 0.5rem; margin-bottom: 1.5rem;">
+            <li style="margin-bottom: 0.6rem; border-bottom: 1px dashed #3d1f18; padding-bottom: 0.5rem;">¿He comprendido realmente la gravedad de mi pecado delante de un Dios santo?</li>
+            <li style="margin-bottom: 0.6rem; border-bottom: 1px dashed #3d1f18; padding-bottom: 0.5rem;">¿Estoy intentando ganar el favor de Dios por mis obras o descanso únicamente en la obra perfecta de Cristo?</li>
+            <li style="margin-bottom: 0.6rem; border-bottom: 1px dashed #3d1f18; padding-bottom: 0.5rem;">¿Cómo cambia mi manera de vivir saber que Jesús pagó una deuda que nunca podría haber saldado?</li>
+            <li style="margin-bottom: 0.6rem; border-bottom: 1px dashed #3d1f18; padding-bottom: 0.5rem;">¿Refleja mi servicio a Dios una respuesta de gratitud por la gracia recibida o un intento de merecer Su aceptación?</li>
+        </ul>
+
+        <!-- Oración -->
+        <div style="background: #1f0f0c; padding: 1.8rem 2rem; border-radius: 20px; border: 1px solid #6b2a1f55; margin: 1.8rem 0;">
+            <h4 style="font-family: 'Oswald', sans-serif; color: #e6b69b; font-size: 1.3rem; margin-bottom: 0.8rem; letter-spacing: 1px;">🙏 Oración</h4>
+            <p style="font-style: italic; font-weight: 300; color: #f0d3c4;">
+                Señor Jesucristo, gracias porque Tú pagaste el precio que yo jamás habría podido pagar. Tu sangre fue el rescate perfecto que satisfizo la justicia del Padre y abrió para mí el camino de la reconciliación. Ayúdame a vivir confiando únicamente en Tu obra consumada y no en mis méritos. Que mi obediencia, mi servicio y mi adoración sean una respuesta de amor y gratitud por la salvación que me has dado por gracia. Enséñame a anunciar este glorioso Evangelio, sabiendo que solo en Ti hay perdón, redención y vida eterna. <br><br>
+                <span style="font-weight: 600; color: #e03a2a;">Amén.</span>
+            </p>
+        </div>
+
+        <!-- firma con hashtags -->
+        <div class="signature-red">
+            <strong>@seguidores</strong> 
+            <span class="role">#Salario #dragma #PRECIO #Sangre #PAGO #cruz #moneda #pez #Pedro</span>
+        </div>
+
+        <div style="margin-top: 2rem; font-size: 0.7rem; text-align: center; color: #6b3d33; letter-spacing: 2px; border-top: 1px solid #3d1f18; padding-top: 1.2rem;">
+            ❤️ el rescate consumado · gracia · redención ❤️
+        </div>
+
+    </div>
+</body>
+</html>
